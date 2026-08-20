@@ -1,0 +1,32 @@
+# Секреты и конфиги
+.env
+*.secret
+*.key
+*.pem
+*.crt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+sensors.py  # если это локальный скрипт, можно исключить
+
+# Docker
+docker-compose.override.yml
+*.log
+
+# Редакторы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Системные
+.DS_Store
+Thumbs.db

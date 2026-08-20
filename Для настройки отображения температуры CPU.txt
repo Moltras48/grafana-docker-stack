@@ -1,0 +1,40 @@
+sudo apt-get install lm-sensors
+
+sudo sensors-detect (yes all)
+
+sensors - для проверки
+
+pip install prometheus_client
+
+python3 sensors.py - для проверки работает ли вебскрипт метрики на 9099 порту
+
+Для запуска службы:
+
+sudo nano /etc/systemd/system/cpu_temp_service.service
+
+[Unit]
+Description=CPU Temperature Monitor Service
+After=network.target
+
+[Service]
+Type=simple
+User=<user_name>
+WorkingDirectory=<dir>
+ExecStart=/usr/bin/python3 <dir>/sensors.py
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
+
+sudo systemctl enable cpu_temp_service
+
+sudo systemctl start cpu_temp_service
+
+nano prometheus.yml
+
+  - job_name: 'cpu_temp'
+    static_configs:
+      - targets: ['10.10.8.185:9099,10.10.8.135:9099']
+
+рестарт прометеус

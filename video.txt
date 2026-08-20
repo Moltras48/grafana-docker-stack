@@ -1,0 +1,14 @@
+видео по настройке графана-прометеус-нодэкспортер в докер стак:
+
+https://www.youtube.com/watch?v=X_g-eJqiiLo
+
+https://www.youtube.com/watch?v=LKYOtXNqiBc
+
+
+docker stack rm monitoring
+
+docker stack deploy -c docker-compose.yml monitoring
+
+видео по настройке алерта в телеграм бот(уже немного устаревшее):
+
+https://www.youtube.com/watch?v=oNYLO11Pgv8
